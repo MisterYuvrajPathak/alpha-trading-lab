@@ -1,10 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset=".55" stop-color="#ede9fe"/><stop offset="1" stop-color="#dcfce7"/></linearGradient>
-<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
-<rect width="1200" height="320" rx="28" fill="url(#g)"/>
-<rect x="60" y="70" width="180" height="180" rx="36" fill="url(#b)"/>
-<text x="150" y="205" font-family="system-ui,sans-serif" font-size="110" font-weight="800" fill="#fff" text-anchor="middle">α</text>
-<text x="290" y="140" font-family="system-ui,sans-serif" font-size="64" font-weight="800" fill="#0f172a">Alpha Trading Lab</text>
-<text x="294" y="195" font-family="system-ui,sans-serif" font-size="30" fill="#475569">Strategy builder · Backtest engine · Risk sizing · Trade journal</text>
-<polyline points="294,255 420,238 520,248 640,205 760,218 900,165 1040,120" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Alpha Trading Lab">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05070d"/><stop offset=".55" stop-color="#071410"/><stop offset="1" stop-color="#05070d"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+<radialGradient id="glow" cx=".18" cy="0" r=".9"><stop offset="0" stop-color="#10b981" stop-opacity=".32"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx=".92" cy="1" r=".8"><stop offset="0" stop-color="#0d9488" stop-opacity=".26"/><stop offset="1" stop-color="#0d9488" stop-opacity="0"/></radialGradient>
+<linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".34"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1200" height="320" rx="28" fill="url(#bg)"/>
+<rect width="1200" height="320" rx="28" fill="url(#glow)"/><rect width="1200" height="320" rx="28" fill="url(#glow2)"/>
+<g stroke="#ffffff" stroke-opacity=".045"><path d="M0 80H1200M0 160H1200M0 240H1200M200 0V320M400 0V320M600 0V320M800 0V320M1000 0V320"/></g>
+<rect x="1" y="1" width="1198" height="318" rx="27" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+<rect x="60" y="70" width="180" height="180" rx="40" fill="url(#acc)"/>
+<rect x="60" y="70" width="180" height="180" rx="40" fill="none" stroke="#ffffff" stroke-opacity=".35"/>
+<text x="150" y="208" font-family="Inter,system-ui,sans-serif" font-size="112" font-weight="800" fill="#04150d" text-anchor="middle">α</text>
+<text x="292" y="138" font-family="Inter,system-ui,sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5" fill="#f2f5fb">Alpha Trading Lab</text>
+<text x="296" y="188" font-family="Inter,system-ui,sans-serif" font-size="27" fill="#9fb3a8">Strategy builder · Backtest engine · Risk sizing · Trade journal</text>
+<path d="M296 262 L420 244 L520 254 L640 212 L760 224 L900 172 L1040 126 L1040 292 L296 292 Z" fill="url(#fill)"/>
+<polyline points="296,262 420,244 520,254 640,212 760,224 900,172 1040,126" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1040" cy="126" r="7" fill="#34d399"/><circle cx="1040" cy="126" r="13" fill="none" stroke="#34d399" stroke-opacity=".45" stroke-width="2"/>
 </svg>

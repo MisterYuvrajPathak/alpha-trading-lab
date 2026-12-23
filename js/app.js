@@ -23,7 +23,7 @@ function loadData(){
 }
 function showData(src){
   $('dataInfo').textContent=`${src} · ${bars.length} bars · ${bars[0].date} → ${bars[bars.length-1].date} · last close ${fmt(bars[bars.length-1].close)}`;
-  drawLineChart($('priceChart'),bars.map(b=>b.close),{color:'#7c3aed',label:'Price'});
+  drawLineChart($('priceChart'),bars.map(b=>b.close),{color:'#2dd4bf',label:'Price'});
 }
 function paramsFor(s){
   if(s==='ema')return{fast:+$('emaFast').value,slow:+$('emaSlow').value};
@@ -47,7 +47,7 @@ function backtest(){
     card('Max drawdown',fmt(m.maxDrawdownPct)+'%',m.maxDrawdownPct>20?'neg':'')+
     card('Sharpe (ann.)',fmt(m.sharpe))+
     card('Expectancy / trade',fmt(m.expectancy,0),m.expectancy>=0?'pos':'neg');
-  drawLineChart($('equityChart'),lastResult.equity.map(e=>e.value),{color:'#15803d',label:'Equity curve'});
+  drawLineChart($('equityChart'),lastResult.equity.map(e=>e.value),{color:'#34d399',label:'Equity curve'});
   $('tradesTable').querySelector('tbody').innerHTML=lastResult.trades.map((t,i)=>
     `<tr><td>${i+1}</td><td>${t.entryDate}</td><td>${t.exitDate}${t.forcedClose?' *':''}</td><td>${fmt(t.entryPrice)}</td><td>${fmt(t.exitPrice)}</td><td>${fmt(t.qty,2)}</td><td class="${t.pnl>=0?'pos':'neg'}">${fmt(t.pnl,0)}</td><td class="${t.returnPct>=0?'pos':'neg'}">${fmt(t.returnPct)}%</td></tr>`).join('')
     ||'<tr><td colspan="8">No trades — try different parameters.</td></tr>';

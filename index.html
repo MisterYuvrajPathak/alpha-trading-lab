@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
 <title>Alpha Trading Lab — Backtest, Risk & Journal System</title>
 <meta name="description" content="Alpha Trading Lab is a browser-based trading research system: strategy builder, backtest engine with equity curve, risk position sizing and a trade journal. No build step, no sign-up.">
 <meta name="keywords" content="trading backtest, strategy builder, ema crossover, rsi strategy, position size calculator, trade journal, sharpe ratio, drawdown, indian intraday, forex, long term investing">
@@ -15,7 +17,7 @@
 <body>
 <header class="topbar glass">
   <div class="brand"><span class="logo">α</span><div><h1>Alpha Trading Lab</h1><p>Research · Backtest · Risk · Journal</p></div></div>
-  <div class="presets">
+  <div class="presets" role="group" aria-label="Presets">
     <button data-preset="intraday">🇮🇳 Indian Intraday</button>
     <button data-preset="forex">💱 Forex</button>
     <button data-preset="longterm">📈 Long Term</button>
@@ -35,7 +37,7 @@
     <label>Volatility % <input id="volatility" type="number" value="0.6" step="0.1" min="0.05"></label>
     <button id="loadData" class="primary">Load data</button>
     <p id="dataInfo" class="muted">No data loaded yet.</p>
-    <canvas id="priceChart" width="640" height="220"></canvas>
+    <canvas id="priceChart" width="640" height="220" role="img" aria-label="Price chart"></canvas>
   </section>
 
   <section class="card glass">
@@ -68,8 +70,8 @@
 
   <section class="card glass wide">
     <h2>3 · Backtest Results</h2>
-    <div id="metrics" class="metrics"><p class="muted">Run a backtest to see metrics.</p></div>
-    <canvas id="equityChart" width="980" height="280"></canvas>
+    <div id="metrics" class="metrics" aria-live="polite"><p class="muted">Run a backtest to see metrics.</p></div>
+    <canvas id="equityChart" width="980" height="280" role="img" aria-label="Equity curve chart"></canvas>
     <div class="row">
       <button id="exportTrades">Export trades (CSV)</button>
       <button id="exportReport">Export report (Markdown)</button>
