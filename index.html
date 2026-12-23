@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Trading Lab — Backtest, Risk & Journal System</title>
+<meta name="description" content="Alpha Trading Lab is a browser-based trading research system: strategy builder, backtest engine with equity curve, risk position sizing and a trade journal. No build step, no sign-up.">
+<meta name="keywords" content="trading backtest, strategy builder, ema crossover, rsi strategy, position size calculator, trade journal, sharpe ratio, drawdown, indian intraday, forex, long term investing">
+<meta property="og:title" content="Alpha Trading Lab">
+<meta property="og:description" content="Build a strategy, backtest it, size the risk, journal the trade — one glass console.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Alpha Trading Lab","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0"}}</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar glass">
+  <div class="brand"><span class="logo">α</span><div><h1>Alpha Trading Lab</h1><p>Research · Backtest · Risk · Journal</p></div></div>
+  <div class="presets">
+    <button data-preset="intraday">🇮🇳 Indian Intraday</button>
+    <button data-preset="forex">💱 Forex</button>
+    <button data-preset="longterm">📈 Long Term</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="card glass">
+    <h2>1 · Market Data</h2>
+    <label>Source
+      <select id="dataSource"><option value="synthetic">Synthetic (seeded)</option><option value="csv">Upload CSV</option></select>
+    </label>
+    <label id="seedWrap">Seed <input id="seed" type="number" value="42"></label>
+    <label id="csvWrap" hidden>CSV file (date,open,high,low,close) <input id="csvFile" type="file" accept=".csv,text/csv"></label>
+    <label>Bars <input id="bars" type="number" value="500" min="60" max="5000"></label>
+    <label>Start price <input id="startPrice" type="number" value="24500" step="any"></label>
+    <label>Volatility % <input id="volatility" type="number" value="0.6" step="0.1" min="0.05"></label>
+    <button id="loadData" class="primary">Load data</button>
+    <p id="dataInfo" class="muted">No data loaded yet.</p>
+    <canvas id="priceChart" width="640" height="220"></canvas>
+  </section>
+
+  <section class="card glass">
+    <h2>2 · Strategy Builder</h2>
+    <label>Strategy
+      <select id="strategy">
+        <option value="ema">EMA Crossover</option>
+        <option value="rsi">RSI Mean Reversion</option>
+        <option value="breakout">Breakout (Donchian)</option>
+      </select>
+    </label>
+    <div id="emaParams">
+      <label>Fast EMA <input id="emaFast" type="number" value="9" min="2"></label>
+      <label>Slow EMA <input id="emaSlow" type="number" value="21" min="3"></label>
+    </div>
+    <div id="rsiParams" hidden>
+      <label>RSI period <input id="rsiPeriod" type="number" value="14" min="2"></label>
+      <label>Buy below <input id="rsiBuy" type="number" value="30" min="1" max="99"></label>
+      <label>Sell above <input id="rsiSell" type="number" value="70" min="1" max="99"></label>
+    </div>
+    <div id="breakoutParams" hidden>
+      <label>Lookback bars <input id="breakoutLookback" type="number" value="20" min="5"></label>
+    </div>
+    <label>Initial capital <input id="capital" type="number" value="100000" step="any"></label>
+    <label>Position size % of capital <input id="sizePct" type="number" value="95" min="1" max="100"></label>
+    <label>Fee per trade % <input id="feePct" type="number" value="0.03" step="0.01" min="0"></label>
+    <button id="runBacktest" class="primary">▶ Run backtest</button>
+    <p class="muted">Long-only, next-bar-close execution, fees on entry and exit. Past performance does not guarantee future results.</p>
+  </section>
+
+  <section class="card glass wide">
+    <h2>3 · Backtest Results</h2>
+    <div id="metrics" class="metrics"><p class="muted">Run a backtest to see metrics.</p></div>
+    <canvas id="equityChart" width="980" height="280"></canvas>
+    <div class="row">
+      <button id="exportTrades">Export trades (CSV)</button>
+      <button id="exportReport">Export report (Markdown)</button>
+    </div>
+    <div class="tableWrap"><table id="tradesTable"><thead><tr><th>#</th><th>Entry</th><th>Exit</th><th>Entry ₹</th><th>Exit ₹</th><th>Qty</th><th>P&amp;L</th><th>Return %</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card glass">
+    <h2>4 · Risk — Position Size</h2>
+    <label>Account size <input id="riskAccount" type="number" value="100000" step="any"></label>
+    <label>Risk per trade % <input id="riskPct" type="number" value="1" step="0.1" min="0.1"></label>
+    <label>Entry price <input id="riskEntry" type="number" value="24500" step="any"></label>
+    <label>Stop-loss price <input id="riskStop" type="number" value="24350" step="any"></label>
+    <label>Lot size <input id="riskLot" type="number" value="25" min="1"></label>
+    <button id="calcRisk" class="primary">Calculate size</button>
+    <div id="riskOut" class="result muted">Risk first, size second. Never the other way round.</div>
+  </section>
+
+  <section class="card glass">
+    <h2>5 · Trade Journal</h2>
+    <label>Symbol <input id="jSymbol" type="text" placeholder="NIFTY / EURUSD / RELIANCE"></label>
+    <label>Side <select id="jSide"><option>Long</option><option>Short</option></select></label>
+    <label>Entry <input id="jEntry" type="number" step="any"></label>
+    <label>Exit <input id="jExit" type="number" step="any"></label>
+    <label>Qty <input id="jQty" type="number" step="any" value="1"></label>
+    <label>Setup / lesson <input id="jNote" type="text" placeholder="EMA pullback, followed plan"></label>
+    <button id="addJournal" class="primary">Add to journal</button>
+    <div id="journalStats" class="result muted"></div>
+    <div class="tableWrap"><table id="journalTable"><thead><tr><th>Date</th><th>Symbol</th><th>Side</th><th>P&amp;L</th><th>Note</th><th></th></tr></thead><tbody></tbody></table></div>
+    <button id="exportJournal">Export journal (JSON)</button>
+  </section>
+</main>
+<footer class="muted center">Alpha Trading Lab — research tool, not financial advice. Built with vanilla HTML/CSS/JS.</footer>
+<script src="js/data.js"></script>
+<script src="js/indicators.js"></script>
+<script src="js/backtest.js"></script>
+<script src="js/risk.js"></script>
+<script src="js/journal.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

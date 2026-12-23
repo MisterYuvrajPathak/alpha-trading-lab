@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a;background:linear-gradient(135deg,#dbeafe,#ede9fe 55%,#dcfce7);min-height:100vh;padding:20px}
+.glass{background:rgba(255,255,255,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-radius:20px;box-shadow:0 12px 32px rgba(30,41,59,.12)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}.logo{font-size:34px;font-weight:800;width:56px;height:56px;display:grid;place-items:center;border-radius:16px;color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+h1{margin:0;font-size:24px}h2{margin:0 0 14px;font-size:17px}.brand p{margin:2px 0 0;color:#475569;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px;margin-top:18px}.card{padding:20px}.wide{grid-column:span 2}@media(max-width:760px){.wide{grid-column:span 1}}
+label{display:block;font-size:13px;color:#334155;margin:10px 0}input,select{width:100%;margin-top:5px;padding:10px 12px;border-radius:12px;border:1px solid #cbd5e1;background:rgba(255,255,255,.85);font-size:14px}
+button{padding:10px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:600}button:hover{transform:translateY(-1px)}
+.primary{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:none;width:100%;margin-top:8px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}.muted{color:#64748b;font-size:13px}.center{text-align:center;margin:22px}
+canvas{width:100%;height:auto;background:rgba(255,255,255,.55);border-radius:14px;margin-top:12px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.metric{background:rgba(255,255,255,.75);border-radius:14px;padding:12px}.metric b{display:block;font-size:19px}.metric span{font-size:12px;color:#64748b}.pos{color:#15803d}.neg{color:#dc2626}
+.tableWrap{overflow:auto;max-height:300px;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;text-align:right;border-bottom:1px solid #e2e8f0}th:first-child,td:first-child{text-align:left}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.result{background:rgba(255,255,255,.75);border-radius:14px;padding:12px;margin-top:12px;font-size:14px;line-height:1.6}
